@@ -1,0 +1,2 @@
+IS 201 website — Brady Simonsen
+Open the extracted folder in VS Code. Preview index.html, resume.html, scratch.html and app.html. Upload the contents of this folder to a GitHub repository, then Settings > Pages > Deploy from a branch > main > / (root). Test both external embeds and all links on the published site. The game uses written identification clues, not photos. Review resume wording, add exact missionary dates and job duties if desired. No graduate page required.

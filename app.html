@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Wildlife IQ
+  </title>
+  <style>
+   body{background:#203c30;color:#263b30;font:17px system-ui;margin:0}main{max-width:680px;margin:40px auto;background:#f6f3eb;padding:28px;border-radius:16px}button,select{font:inherit;padding:12px;margin:5px;border-radius:8px;border:1px solid #456a52}button{cursor:pointer;background:#e0e8d9;color:#203c30}button:disabled{opacity:.6}#answers button{display:block;width:100%;text-align:left}a{color:#285c43}progress{width:100%} @media(max-width:740px){main{margin:12px;padding:18px}}
+  </style>
+ </head>
+ <body>
+  <main>
+   <a href="scratch.html">
+    ← Back to conservation
+   </a>
+   <h1>
+    Wildlife IQ
+   </h1>
+   <p>
+    The Hunter's Challenge
+   </p>
+   <label>
+    Difficulty
+    <select id="level">
+     <option>
+      Beginner
+     </option>
+     <option>
+      Experienced
+     </option>
+     <option>
+      Expert
+     </option>
+    </select>
+   </label>
+   <button id="start">
+    Start / restart
+   </button>
+   <p id="stats">
+   </p>
+   <progress id="progress" max="5" value="0">
+   </progress>
+   <h2 id="question">
+    Choose a difficulty to begin.
+   </h2>
+   <div id="answers">
+   </div>
+   <button hidden="" id="hint">
+    Hint (−5 possible points)
+   </button>
+   <p aria-live="polite" id="feedback">
+   </p>
+   <button hidden="" id="next">
+    Next question
+   </button>
+  </main>
+  <script>
+   const bank=[['Which animal has a white rump and branching antlers?','Elk','Bison','Black bear','Coyote','A large member of the deer family.',0],['Which animal has a prominent shoulder hump and shaggy head?','Bison','Pronghorn','Mule deer','Bobcat','It is a large bovine.',0],['Which animal is known for its short tail and tufted ears?','Bobcat','Elk','Bison','Moose','A wild cat.',0],['Which deer has especially large ears?','Mule deer','White-tailed deer','Elk','Moose','Its name refers to another animal with large ears.',0],['Which animal has broad, palmate antlers?','Moose','Pronghorn','Bighorn sheep','Elk','The largest living deer species.',0],['Which animal sheds its horn sheaths annually?','Pronghorn','Bighorn sheep','Bison','Mountain goat','It is not a true antelope.',1],['Which animal has a white rump patch and curved horns in males?','Bighorn sheep','Bobcat','Elk','Coyote','A mountain-dwelling sheep.',1],['Which wild cat has a long tail and usually plain tawny coat?','Mountain lion','Bobcat','Canada lynx','Ocelot','Also called a cougar.',1],['Which species has branched horns with a forward-pointing prong?','Pronghorn','Moose','Elk','Bison','Known for speed across open plains.',2],['Which grouse has pointed tail feathers and males with inflatable chest air sacs?','Greater sage-grouse','Ruffed grouse','Wild turkey','California quail','Associated with sagebrush habitat.',2],['Which North American wild cat has exceptionally large furry paws adapted to snow?','Canada lynx','Mountain lion','Bobcat','Ocelot','Its primary prey is the snowshoe hare.',2]];bank.push(['Which canid often has a narrow muzzle and a bushy tail?','Coyote','Bobcat','Mule deer','Bison','A highly adaptable member of the dog family.',0],['Which animal has long ears and powerful hind legs?','Jackrabbit','Coyote','Bison','Elk','A hare adapted to open country.',1],['Which bird has a distinctive forward-curving head plume?','California quail','Wild turkey','Mallard','Sage-grouse','Often found in brushy habitats.',1],['Which hare changes coat color seasonally in many northern populations?','Snowshoe hare','Cottontail','Jackrabbit','Pika','Its large feet help it travel on snow.',2],['Which mammal is known for a black facial mask and ringed tail?','Raccoon','Badger','Marmot','Beaver','An adaptable omnivore.',2]);const $=id=>document.getElementById(id);let qs=[],i=0,score=0,streak=0,hinted=false,locked=false;function shuffle(a){let b=[...a];for(let j=b.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[b[j],b[k]]=[b[k],b[j]]}return b}function stats(){$('stats').textContent=`Score: ${score} | Streak: ${streak} | Best: ${localStorage.getItem('wildlifeBest')||0}`;$('progress').value=i;$('progress').max=qs.length||1}function show(){locked=false;hinted=false;let q=qs[i];$('question').textContent=q[0];$('answers').replaceChildren();$('feedback').textContent='';$('hint').hidden=false;$('next').hidden=true;shuffle(q.slice(1,5)).forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(locked)return;locked=true;let correct=a===q[1];streak=correct?streak+1:0;if(correct)score+=(hinted?5:10)+Math.max(0,streak-1)*2;$('feedback').textContent=(correct?'Correct! ':'Correct answer: '+q[1]+'. ')+q[5];$('answers').querySelectorAll('button').forEach(x=>x.disabled=true);$('hint').hidden=true;$('next').hidden=false;stats()};$('answers').append(b)});stats()}$('start').onclick=()=>{let l=$('level').selectedIndex;qs=shuffle(bank.filter(q=>q[6]===l)).slice(0,5);i=score=streak=0;show()};$('hint').onclick=()=>{hinted=true;$('feedback').textContent=qs[i][5];$('hint').hidden=true};$('next').onclick=()=>{i++;if(i<qs.length)return show();localStorage.setItem('wildlifeBest',Math.max(score,Number(localStorage.getItem('wildlifeBest')||0)));$('question').textContent=score>=45?'Expert tracker!':score>=25?'Skilled observer!':'Keep exploring!';$('answers').replaceChildren();$('feedback').textContent='Final score: '+score;$('next').hidden=true;stats()};
+  </script>
+ </body>
+</html>

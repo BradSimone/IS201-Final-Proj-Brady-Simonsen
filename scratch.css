@@ -1,0 +1,105 @@
+body {
+  margin:0;
+  background:#f3efe4;
+  color:#253b30;
+  font-family:Georgia,serif;
+  line-height:1.7
+}
+
+.hero {
+  background:#203c30;
+  color:#fff;
+  padding:4rem 8%
+}
+
+.nav {
+  display:flex;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  padding:1rem 8%;
+  background:#ded8c8
+}
+
+.content {
+  max-width:950px;
+  margin:auto;
+  padding:2rem
+}
+
+.panel {
+  background:white;
+  border-radius:12px;
+  padding:2rem;
+  margin-bottom:2rem
+}
+
+a {
+  color:#285c43
+}
+
+img {
+  max-width:100%;
+  border-radius:10px
+}
+
+iframe {
+  width:100%;
+  aspect-ratio:16/9;
+  border:0
+}
+
+h1 {
+  font-size:clamp(2rem,5vw,4rem);
+  line-height:1.1
+}
+
+.hero a {
+  color:white
+}
+
+.tableau {
+  height:850px;
+  aspect-ratio:auto
+}
+
+@media(max-width:600px) {
+  .content {
+  padding:1rem
+}
+
+.panel {
+  padding:1rem
+}
+
+.tableau {
+  height:650px
+}
+
+
+}
+
+.hero {
+  background: linear-gradient(rgba(15,30,23,.65),rgba(15,30,23,.65)), url("images/mountains.jpg") center 48% / cover;
+  min-height: 260px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.field-photo {
+  margin: 0 0 1.5rem;
+}
+
+.field-photo img {
+  display:block;
+  width:100%;
+  max-width:400px;
+  margin:auto;
+}
+
+.field-photo figcaption {
+  text-align:center;
+  font-size:.9rem;
+  color:#526456;
+}
+
